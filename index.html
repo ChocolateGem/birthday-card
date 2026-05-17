@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>☆٭✧Happy Birthday٭✧★</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=DynaPuff:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        background-color: #f5f5f5;
+        overflow-x: hidden;
+      }
+
+      #start-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(28, 7, 81, 0.5);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #ffffff;
+        cursor: pointer;
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s ease;
+      }
+
+      #start-overlay svg {
+        width: 80px;
+        height: 80px;
+        fill: #ffffff;
+        margin-bottom: 20px;
+        transition: transform 0.2s ease;
+      }
+
+      #start-overlay:hover svg {
+        transform: scale(1.1);
+      }
+
+      #start-overlay p {
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      #start-overlay.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .content-center {
+        flex: 1;
+        max-width: 40%;
+        padding: 30px;
+        background-color: #ffffff;
+        z-index: 2;
+      }
+
+      .content-center .title {
+        font-family: "DynaPuff", system-ui;
+        font-size: 48px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .title span {
+        display: inline-block;
+        animation: wave-animation 1.5s infinite ease-in-out;
+      }
+
+      @keyframes wave-animation {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .title span:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .title span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .title span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .title span:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .title span:nth-child(5) {
+        animation-delay: 0.5s;
+      } /* Літера Y */
+      .title span:nth-child(6) {
+        animation-delay: 0.6s;
+      } /* Літера B */
+      .title span:nth-child(7) {
+        animation-delay: 0.7s;
+      }
+      .title span:nth-child(8) {
+        animation-delay: 0.8s;
+      }
+      .title span:nth-child(9) {
+        animation-delay: 0.9s;
+      }
+      .title span:nth-child(10) {
+        animation-delay: 1s;
+      }
+      .title span:nth-child(11) {
+        animation-delay: 1.1s;
+      }
+      .title span:nth-child(12) {
+        animation-delay: 1.2s;
+      }
+      .title span:nth-child(13) {
+        animation-delay: 1.3s;
+      }
+      .title span:nth-child(14) {
+        animation-delay: 1.4s;
+      }
+
+      .text {
+        font-family: "Balsamiq Sans", sans-serif;
+        color: #ffffff;
+        font-weight: bold;
+        text-align: left;
+
+        display: block;
+        max-width: 450px;
+        width: fit-content;
+        margin: 30px auto;
+
+        padding: 16px 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+        border-radius: 32px 32px 1px 32px;
+
+        background: linear-gradient(135deg, #c180ff 0%, #ff6bbf 100%);
+
+        line-height: 1.5;
+        word-wrap: break-word;
+      }
+
+      .heart-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background-color: #ff6bbf;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 2000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .heart-btn:hover {
+        transform: scale(1.1);
+        background-color: #ff47a4;
+      }
+
+      .heart-btn svg {
+        width: 30px;
+        height: 30px;
+        fill: #ffffff;
+      }
+
+      .gif-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9998;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease;
+      }
+
+      .gif-overlay.show {
+        opacity: 1;
+      }
+
+      .achievement-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+
+      .achievement-modal.show {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .achievement-modal svg {
+        width: 70px;
+        height: 70px;
+        fill: #ffa96b;
+        margin-bottom: 15px;
+      }
+
+      .achievement-modal h2 {
+        font-family: "DynaPuff", system-ui;
+        color: #ff6bbf;
+        margin-bottom: 10px;
+      }
+
+      .achievement-modal p {
+        font-family: Arial, sans-serif;
+        color: #14063d;
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+
+      .achievement-modal button {
+        background: #c180ff;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        font-size: 16px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+      }
+
+      .achievement-modal button:hover {
+        background: #a95eff;
+      }
+
+      @media (max-width: 768px) {
+        .heart-btn {
+          bottom: calc(35vh + 20px);
+        }
+      }
+
+      .carousel-root {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 40px 0;
+        box-sizing: border-box;
+      }
+
+      .carousel-viewport {
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .carousel-track {
+        display: flex;
+        gap: 0;
+        scroll-snap-type: x mandatory;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .carousel-spacer {
+        flex: 0 0 calc((100% - 350px) / 2);
+      }
+
+      .carousel-slide {
+        flex: 0 0 350px;
+        max-width: 100vw;
+        scroll-snap-align: center;
+        cursor: pointer;
+        transition:
+          transform 0.35s ease,
+          opacity 0.35s ease;
+        opacity: 0.55;
+      }
+
+      .carousel-slide.active {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      .carousel-slide:not(.active) {
+        transform: scale(0.9);
+      }
+
+      .plan-card {
+        width: 100%;
+        height: clamp(260px, 40vw, 420px);
+        background: #e5e5e5;
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        user-select: none;
+      }
+
+      .plan-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+
+      .carousel-dots {
+        margin-top: 24px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: none;
+        background: #d6d6d6;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .dot.active {
+        background: #c180ff;
+        transform: scale(1.2);
+      }
+
+      @media (max-width: 600px) {
+        .carousel-slide {
+          flex-basis: 90vw;
+        }
+        .carousel-spacer {
+          flex-basis: calc((100% - 90vw) / 2);
+        }
+      }
+
+      @media (max-width: 375px) {
+        .carousel-root {
+          padding: 24px 0;
+        }
+        .carousel-slide {
+          flex-basis: 85vw;
+        }
+        .carousel-spacer {
+          flex-basis: calc((100% - 85vw) / 2);
+        }
+      }
+
+      @media (min-width: 769px) {
+        body {
+          flex-direction: row;
+        }
+
+        .video-sidebar {
+          width: 30%;
+          min-width: 200px;
+          height: 100vh;
+          position: fixed;
+          top: 0;
+          background-color: #00a2ed;
+        }
+
+        aside.video-sidebar:nth-of-type(1) {
+          left: 0;
+        }
+
+        aside.video-sidebar:nth-of-type(2) {
+          right: 0;
+        }
+
+        .video-sidebar video {
+          width: 100%;
+          height: 100%;
+          object-fit: fill;
+          display: block;
+        }
+
+        .content-center {
+          margin-left: 30%;
+          margin-right: 30%;
+          min-height: 100vh;
+        }
+
+        #video-mobile {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          flex-direction: column;
+          display: block;
+          width: 100vw;
+          overflow-y: scroll;
+        }
+
+        .video-sidebar {
+          display: none !important;
+        }
+
+        #video-mobile {
+          display: block;
+          width: 100%;
+          height: 35vh;
+          background-color: #c180ff;
+          z-index: 10;
+        }
+
+        #video-mobile video {
+          width: 100%;
+          height: 100%;
+          object-fit: fill;
+        }
+
+        .content-center {
+          display: block;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          width: 100% !important;
+          max-width: 100vw;
+          padding: 20px 15px;
+          box-sizing: border-box;
+        }
+
+        .carousel-spacer {
+          flex: 0 0 calc((100% - 250px) / 2);
+        }
+
+        .carousel-slide {
+          flex: 0 0 250px;
+          max-width: 70vw;
+          scroll-snap-align: center;
+          cursor: pointer;
+          transition:
+            transform 0.35s ease,
+            opacity 0.35s ease;
+          opacity: 0.55;
+        }
+
+        .plan-card {
+          width: 100%;
+          height: clamp(260px, 40vw, 420px);
+        }
+
+        .plan-card img {
+          object-fit: contain;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="start-overlay">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M50,5C25.1,5,5,25.1,5,50s20.1,45,45,45s45-20.1,45-45S74.9,5,50,5z M40,70V30l25,20L40,70z"
+        />
+      </svg>
+      <p>Click anywhere to start</p>
+    </div>
+
+    <aside class="video-sidebar">
+      <video id="left-vid" src="video.mp4" loop playsinline></video>
+    </aside>
+
+    <main class="content-center">
+      <h1 class="title">
+        <span style="color: #c180ff">H</span
+        ><span style="color: #ffa96b">A</span
+        ><span style="color: #ff6bbf">P</span
+        ><span style="color: #6b9cff">P</span
+        ><span style="color: #6bffc1">Y</span>
+      </h1>
+      <h1 class="title">
+        <span style="color: #c180ff">B</span
+        ><span style="color: #ffa96b">I</span
+        ><span style="color: #ff6bbf">R</span
+        ><span style="color: #6b9cff">T</span
+        ><span style="color: #6bffc1">H</span
+        ><span style="color: #c180ff">D</span
+        ><span style="color: #ffa96b">A</span
+        ><span style="color: #ff6bbf">Y</span
+        ><span style="color: #6b9cff">!</span>
+      </h1>
+      <p class="text">
+        З днем народження, моя квіточка, зірочка, ластівочка, сонечко, зайчик,
+        котик, рибка моя)🎂🎉
+      </p>
+
+      <div id="carousel-container"></div>
+      <button class="heart-btn" id="heart-button">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+          />
+        </svg>
+      </button>
+
+      <div class="gif-overlay" id="gif-container"></div>
+
+      <div class="achievement-modal" id="achievement-popup">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 2.55 1.92 4.63 4.39 4.94A5.998 5.998 0 0011 16.93V19H9v2h6v-2h-2v-2.07c2.25-.26 4.14-1.63 4.61-3.55C20.08 12.63 22 10.55 22 8V7c0-1.1-.9-2-2-2zM5 10V7h2v3H5zm14 0h-2V7h2v3z"
+          />
+        </svg>
+        <h2>Heart Attack</h2>
+        <p>Приховане досягнення виконано. Люблю тебе, булочка~*❤️~♡*♥️</p>
+        <button id="close-achievement">>////<"❤️</button>
+      </div>
+    </main>
+
+    <aside class="video-sidebar">
+      <video id="right-vid" src="video.mp4" loop playsinline muted></video>
+    </aside>
+
+    <div id="video-mobile">
+      <video id="mobile-vid" src="video.mp4" loop playsinline></video>
+    </div>
+
+    <script>
+      const overlay = document.getElementById("start-overlay");
+      const leftVideo = document.getElementById("left-vid");
+      const rightVideo = document.getElementById("right-vid");
+      const mobileVideo = document.getElementById("mobile-vid");
+
+      function startPage() {
+        overlay.classList.add("hidden");
+
+        if (window.innerWidth > 768) {
+          leftVideo.muted = false;
+          rightVideo.muted = false;
+
+          leftVideo.play();
+          rightVideo.play();
+        } else {
+          mobileVideo.muted = false;
+          mobileVideo.play();
+        }
+
+        overlay.removeEventListener("click", startPage);
+      }
+
+      overlay.addEventListener("click", startPage);
+
+      setInterval(() => {
+        if (window.innerWidth > 768 && !leftVideo.paused) {
+          const diff = Math.abs(leftVideo.currentTime - rightVideo.currentTime);
+
+          if (diff > 0.1) {
+            rightVideo.currentTime = leftVideo.currentTime;
+          }
+        }
+      }, 300);
+
+      const photos = [
+        { id: 0, src: "1.png" },
+        { id: 1, src: "2.png" },
+        { id: 2, src: "3.png" },
+        { id: 3, src: "4.png" },
+        { id: 4, src: "5.png" },
+      ];
+
+      let activeIndex = 0;
+      const carouselContainer = document.getElementById("carousel-container");
+
+      function renderCarousel() {
+        carouselContainer.innerHTML = `
+          <div class="carousel-root">
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="carousel-track">
+                <div class="carousel-spacer"></div>
+                ${photos
+                  .map(
+                    (photo, index) => `
+                  <div class="carousel-slide ${index === activeIndex ? "active" : ""}" data-index="${index}">
+                    <div class="plan-card">
+                      <img src="${photo.src}" alt="Фото ${index + 1}">
+                    </div>
+                  </div>
+                `,
+                  )
+                  .join("")}
+                <div class="carousel-spacer"></div>
+              </div>
+            </div>
+            <div class="carousel-dots">
+              ${photos
+                .map(
+                  (_, index) => `
+                <button class="dot ${index === activeIndex ? "active" : ""}" data-index="${index}"></button>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function updateActiveSlide(newIndex) {
+        activeIndex = newIndex;
+
+        const slides = carouselContainer.querySelectorAll(".carousel-slide");
+        slides.forEach((slide, idx) => {
+          if (idx === activeIndex) {
+            slide.classList.add("active");
+          } else {
+            slide.classList.remove("active");
+          }
+        });
+
+        const dots = carouselContainer.querySelectorAll(".dot");
+        dots.forEach((dot, idx) => {
+          if (idx === activeIndex) {
+            dot.classList.add("active");
+          } else {
+            dot.classList.remove("active");
+          }
+        });
+
+        const activeSlide = carouselContainer.querySelector(
+          `.carousel-slide[data-index="${activeIndex}"]`,
+        );
+        if (activeSlide) {
+          activeSlide.scrollIntoView({
+            behavior: "smooth",
+            inline: "center",
+            block: "nearest",
+          });
+        }
+      }
+
+      renderCarousel();
+
+      carouselContainer.addEventListener("click", (e) => {
+        const slide = e.target.closest(".carousel-slide");
+        const dot = e.target.closest(".dot");
+
+        if (slide) {
+          const index = parseInt(slide.getAttribute("data-index"), 10);
+          updateActiveSlide(index);
+        }
+
+        if (dot) {
+          const index = parseInt(dot.getAttribute("data-index"), 10);
+          updateActiveSlide(index);
+        }
+      });
+    </script>
+    <script>
+      const gifs = ["1.gif", "2.gif", "3.gif", "4.gif", "5.gif"];
+
+      const viewedGifs = new Set();
+      let achievementUnlocked = false;
+
+      const heartBtn = document.getElementById("heart-button");
+      const gifContainer = document.getElementById("gif-container");
+      const achievementPopup = document.getElementById("achievement-popup");
+      const closeAchievementBtn = document.getElementById("close-achievement");
+
+      heartBtn.addEventListener("click", () => {
+        const randomIndex = Math.floor(Math.random() * gifs.length);
+        const selectedGif = gifs[randomIndex];
+
+        viewedGifs.add(randomIndex);
+
+        gifContainer.style.backgroundImage = `url('${selectedGif}')`;
+        gifContainer.classList.add("show");
+
+        setTimeout(() => {
+          gifContainer.classList.remove("show");
+
+          if (viewedGifs.size === gifs.length && !achievementUnlocked) {
+            achievementUnlocked = true;
+
+            setTimeout(() => {
+              achievementPopup.classList.add("show");
+            }, 300);
+          }
+        }, 2000);
+      });
+
+      closeAchievementBtn.addEventListener("click", () => {
+        achievementPopup.classList.remove("show");
+      });
+    </script>
+  </body>
+</html>
